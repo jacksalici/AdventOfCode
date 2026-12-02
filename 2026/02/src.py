@@ -1,4 +1,5 @@
 import re
+import sys
 
 l = 0
 prev_pos = 1
@@ -11,7 +12,7 @@ def distance(current_index, target_index):
     else:
         return target_index - current_index
 
-with open("example.txt", "r") as f:
+with open(sys.argv[1], "r") as f:
     for cur in f.read().strip():
         if cur not in waypoints:
             raise ValueError(f"Invalid character: {cur}")
